@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C25FF;
+  --color-primary-dark: #4b1a69;
+  --color-primary-light: #CBC6FF;
+  --color-bg: #F7F8F9;
+  --color-text-dark: #1D2226;
+  --color-text-grey: #9b9b9b;
+  --color-text-lightGrey: #cfcfcf;
+  --color-error: #ff0000;
+  
+  --font-rubik: 'Rubik', sans-serif;
+  
+  --shadow-mobile: 0 0 20px rgba(0,0,0,0.1);
+}
+
+@layer base {
+  body {
+    @apply font-rubik bg-[#e0e0e0] flex justify-center items-center min-h-screen m-0;
+  }
+  #root {
+    @apply w-full flex justify-center;
+  }
+}
+
+@layer components {
+  .mobile-container {
+    @apply w-full max-w-[375px] min-h-screen bg-bg flex flex-col relative overflow-x-hidden shadow-mobile;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    @apply bg-bg items-start;
+  }
+  .mobile-container {
+    @apply max-w-full shadow-none min-h-screen;
+  }
+}
